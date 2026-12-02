@@ -15,6 +15,7 @@
     "light pink translucent",
   ];
   const CATALOG = {
+    "susie-shipped": { name: "Susie Knife Sharpener", price: 6599, fulfillment: "shipped", options: "holder-color" },
     "grandma-patsy-shipped": { name: "Grandma Patsy Knife Sharpener", price: 5599, fulfillment: "shipped", options: "none" },
     "jamesy-shipped": { name: "Jamesy Knife Sharpener", price: 4599, fulfillment: "shipped", options: "single-body" },
     "cousin-louie-shipped": { name: "Cousin Louie Knife Sharpener", price: 3599, fulfillment: "shipped", options: "single-body" },
@@ -28,7 +29,9 @@
     try {
       const parsed = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
       return Array.isArray(parsed) ? parsed.filter((line) => CATALOG[line.sku] &&
-        (line.sku !== "grandma-patsy-shipped" || Object.keys(line.options || {}).length === 0)) : [];
+        (line.sku !== "grandma-patsy-shipped" || Object.keys(line.options || {}).length === 0) &&
+        (line.sku !== "susie-shipped" || (Object.keys(line.options || {}).length === 1 &&
+          ["blue", "pink"].includes(line.options.holderColor)))) : [];
     } catch {
       return [];
     }
